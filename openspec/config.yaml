@@ -1,32 +1,39 @@
 schema: spec-driven
 
-# Project context (optional)
-# Add only constraints that should guide OpenSpec artifacts and workflows.
-# Include constraints an agent cannot infer by reading the code.
-# Keep general project documentation and discoverable codebase facts out.
-# Example:
-#   context: |
-#     Designs and tasks must cover Windows, macOS, and Linux
-#     Write all artifacts in Spanish
+context: |
+  Product: single-page store where a customer buys a product with a credit card
+  through an external payment gateway, always in sandbox mode.
 
-# Per-artifact rules (optional)
-# Add custom rules for specific artifacts.
-# Example:
-#   rules:
-#     proposal:
-#       - Keep proposals under 500 words
-#       - Always state what is out of scope
-#     tasks:
-#       - Break tasks into chunks of max 2 hours
+  Fixed stack:
+  - npm workspaces monorepo: apps/web, apps/api, infra. Do not use pnpm or yarn.
+  - TypeScript 6.0. Do not move to 7: ts-jest and typescript-eslint do not support it.
+  - API: NestJS 11. Do not move to 12: it ships as ES modules and complicates Jest.
+  - Web: React with Vite and Redux Toolkit. No other UI framework.
+  - Data: DynamoDB. Cloud: AWS CDK, Lambda, API Gateway, S3, CloudFront, us-east-2.
+  - Tests: Jest in both applications, with more than 80% coverage in each.
+  - Docker is not available and must not be required.
 
-# Per-operation guidance (optional)
-# Add advisory guidance for how apply and archive work should be conducted.
-# This is separate from artifact rules above.
-# Example:
-#   operations:
-#     apply:
-#       guidance:
-#         - Keep test summaries concise
-#     archive:
-#       guidance:
-#         - Summarize the archive outcome before finishing
+  Architecture:
+  - API modules follow hexagonal architecture: domain, application, infrastructure.
+  - Controllers hold no business logic.
+  - Use cases follow Railway Oriented Programming and return Result values.
+
+  Security:
+  - The repository is public. Never write credentials or the payment company name
+    in code, specs, commits, branches or pull requests. Say "payment gateway".
+  - Card number and CVC never reach our API, logs, database or browser storage.
+  - The API calculates every amount. Never trust prices sent by the client.
+
+  Workflow:
+  - Feature branches start from develop and merge back into develop.
+    Merging develop into main is a production release.
+  - Small conventional commits with scope, for example feat(api): or test(web):.
+  - Code, commits and artifacts are written in English.
+
+rules:
+  proposal:
+    - Keep it under one page and state what is out of scope.
+  specs:
+    - Cover failure scenarios, not only the successful path.
+  tasks:
+    - Include the tests in the same task group as the code they cover.
