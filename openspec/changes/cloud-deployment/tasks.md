@@ -6,7 +6,7 @@
 
 ## 2. Infrastructure
 
-- [ ] 2.1 Describe the table, the function, the HTTP API, the bucket and the distribution; verify `npm run synth -w infra` succeeds and the bundled function answers locally
+- [x] 2.1 Describe the table, the function, the HTTP API, the bucket and the distribution; verify `npm run synth -w infra` succeeds and the bundled function answers locally
 - [ ] 2.2 Document the deployment in the README; verify the commands against a real deployment
 
 ## 3. Integration check
