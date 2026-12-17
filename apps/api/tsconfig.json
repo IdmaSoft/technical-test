@@ -2,12 +2,14 @@
   "extends": "../../tsconfig.base.json",
   "compilerOptions": {
     "module": "Node20",
-    "types": ["node"],
+    "isolatedModules": true,
+    "esModuleInterop": true,
+    "types": ["node", "jest"],
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true,
-    "rootDir": ".",
+    "rootDir": "src",
     "outDir": "dist",
     "sourceMap": true
   },
-  "include": ["src", "test"]
+  "include": ["src"]
 }
