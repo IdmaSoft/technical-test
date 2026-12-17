@@ -1,0 +1,10 @@
+# Generated files
+package-lock.json
+dist/
+coverage/
+cdk.out/
+
+# Managed by OpenSpec
+.agents/
+.claude/
+openspec/
