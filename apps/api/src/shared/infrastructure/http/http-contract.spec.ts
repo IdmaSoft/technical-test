@@ -74,6 +74,20 @@ describe('HTTP contract of the API', () => {
   const post = (body: object): request.Test =>
     request(app.getHttpServer()).post('/api/samples').send(body);
 
+  describe('security headers', () => {
+    it.each([
+      ['a successful response', '/api/samples/success'],
+      ['an unknown route', '/api/unknown'],
+      ['an unexpected failure', '/api/samples/fault'],
+    ])('protects %s', async (_case, path) => {
+      const { headers } = await request(app.getHttpServer()).get(path);
+
+      expect(headers).toHaveProperty('strict-transport-security');
+      expect(headers).toHaveProperty('x-content-type-options', 'nosniff');
+      expect(headers).not.toHaveProperty('x-powered-by');
+    });
+  });
+
   describe('errors', () => {
     it('describes an unknown route', async () => {
       const response = await request(app.getHttpServer()).get('/api/unknown');
