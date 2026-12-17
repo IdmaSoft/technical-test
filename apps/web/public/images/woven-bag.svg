@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+<rect width="400" height="300" fill="#f3e3cf"/>
+<ellipse cx="200" cy="262" rx="92" ry="9" fill="#d9c3a5"/>
+<path d="M138 132C138 22 262 22 262 132" fill="none" stroke="#8c2f39" stroke-width="13"/>
+<path d="M120 122h160l14 112q2 28-28 28H134q-30 0-28-28z" fill="#b23a48"/>
+<path d="M116 154h168l3 22H113z" fill="#12372a"/><path d="M110 206h180l3 22H107z" fill="#12372a"/>
+<path d="m120 191 14-11 14 11-14 11zm38 0 14-11 14 11-14 11zm38 0 14-11 14 11-14 11zm38 0 14-11 14 11-14 11z" fill="#f4c95d"/>
+<path d="m124 165 8-7 8 7-8 7zm36 0 8-7 8 7-8 7zm36 0 8-7 8 7-8 7zm36 0 8-7 8 7-8 7zm32 0 8-7 8 7-8 7zM122 217l8-7 8 7-8 7zm36 0 8-7 8 7-8 7zm36 0 8-7 8 7-8 7zm36 0 8-7 8 7-8 7zm34 0 8-7 8 7-8 7z" fill="#fff4e0"/>
+<path d="M120 122h160l1 11H119z" fill="#8c2f39"/>
+</svg>

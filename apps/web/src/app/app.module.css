@@ -51,7 +51,3 @@
   font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2.25rem);
   line-height: 1.2;
 }
-
-.empty {
-  color: var(--color-text-muted);
-}

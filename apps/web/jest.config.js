@@ -12,7 +12,7 @@ export default {
   collectCoverageFrom: [
     '**/*.{ts,tsx}',
     '!main.tsx',
-    '!test-setup.ts',
+    '!test-*.{ts,tsx}',
     '!shared/config/env*.ts',
     '!**/*.d.ts',
     '!**/*.spec.{ts,tsx}',

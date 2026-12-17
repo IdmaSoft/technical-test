@@ -8,7 +8,7 @@
 
 ## 2. Web
 
-- [ ] 2.1 Add the product page with its images and its loading, error and sold-out states; verify with tests of the Product page scenarios and a screenshot at 375 pixels wide
+- [x] 2.1 Add the product page with its images and its loading, error and sold-out states; verify with tests of the Product page scenarios and a screenshot at 375 pixels wide
 
 ## 3. Integration check
 

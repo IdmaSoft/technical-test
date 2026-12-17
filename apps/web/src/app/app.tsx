@@ -1,10 +1,7 @@
-import { selectStep } from '../features/checkout/checkout-slice';
+import { Catalog } from '../features/catalog/catalog';
 import styles from './app.module.css';
-import { useAppSelector } from './hooks';
 
 export function App() {
-  const step = useAppSelector(selectStep);
-
   return (
     <div className={styles.layout}>
       <header className={styles.header}>
@@ -13,9 +10,9 @@ export function App() {
           <p className={styles.note}>Secure payment</p>
         </div>
       </header>
-      <main className={styles.content} data-step={step}>
+      <main className={styles.content}>
         <h1>Our products</h1>
-        <p className={styles.empty}>The catalog will be available soon.</p>
+        <Catalog />
       </main>
     </div>
   );

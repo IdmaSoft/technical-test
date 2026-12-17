@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" width="400" height="300">
+<rect width="400" height="300" fill="#dfe9df"/>
+<ellipse cx="200" cy="264" rx="84" ry="9" fill="#bccdbd"/>
+<path d="M140 66h120l10 22v160q0 14-14 14H144q-14 0-14-14V88z" fill="#4a2c20"/>
+<path d="M140 66h120v-16q0-8-8-8H148q-8 0-8 8z" fill="#6b4130"/><path d="M140 62h120v6H140z" fill="#2f1b13"/>
+<rect x="148" y="112" width="104" height="112" rx="10" fill="#f8f1e3"/>
+<path d="m156 190 28-42 16 22 12-16 32 36z" fill="#12372a"/><path d="m184 148 9 13-8 4-9-5z" fill="#fff"/><circle cx="226" cy="138" r="9" fill="#f4c95d"/>
+<path d="M172 204h56M182 213h36" stroke="#4a2c20" stroke-width="4" stroke-linecap="round"/>
+<g fill="#6b4130"><ellipse cx="300" cy="250" rx="15" ry="10" transform="rotate(-20 300 250)"/><ellipse cx="326" cy="258" rx="14" ry="9" transform="rotate(15 326 258)"/><ellipse cx="98" cy="256" rx="15" ry="10" transform="rotate(12 98 256)"/></g>
+<g fill="none" stroke="#2f1b13" stroke-width="2.5"><path d="M287 254q13-9 26-8M313 254q13 2 26 8M84 252q14 1 28 8"/></g>
+</svg>

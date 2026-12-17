@@ -1,18 +1,17 @@
-import { render, screen } from '@testing-library/react';
-import { Provider } from 'react-redux';
+import { screen } from '@testing-library/react';
+import { jsonResponse, mockFetch, renderWithStore } from '../test-utils';
 import { App } from './app';
-import { createStore } from './store';
 
 describe('App', () => {
-  it('opens on the product page of the store', () => {
-    render(
-      <Provider store={createStore()}>
-        <App />
-      </Provider>,
-    );
+  const fetchMock = mockFetch();
+
+  it('opens on the product page of the store', async () => {
+    fetchMock.mockResolvedValue(jsonResponse(200, []));
+
+    renderWithStore(<App />);
 
     expect(screen.getByRole('banner')).toHaveTextContent('Andina Store');
     expect(screen.getByRole('heading', { level: 1, name: 'Our products' })).toBeInTheDocument();
-    expect(screen.getByRole('main')).toHaveAttribute('data-step', 'product');
+    expect(await screen.findByRole('list')).toBeInTheDocument();
   });
 });
