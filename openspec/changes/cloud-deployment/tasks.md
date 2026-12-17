@@ -2,7 +2,7 @@
 
 ## 1. API
 
-- [ ] 1.1 Add the Lambda entry point; verify with a test that an API Gateway event gets the same answer as the local server
+- [x] 1.1 Add the Lambda entry point; verify with a test that an API Gateway event gets the same answer as the local server
 
 ## 2. Infrastructure
 
