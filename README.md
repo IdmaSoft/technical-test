@@ -93,6 +93,31 @@ One DynamoDB table, `pk` as partition key and `sk` as sort key. Amounts are inte
 
 With `DATA_SOURCE=memory`, the default of `.env.example`, the API starts with sample products and needs no cloud access. To load them into a table, set `TABLE_NAME` and run `npm run seed -w apps/api`. Running it again keeps the current stock.
 
+## Deployment
+
+```
+browser -> CloudFront (HTTPS) -> /        S3, private bucket with the web app
+                              -> /api/*   API Gateway -> Lambda (NestJS) -> DynamoDB
+```
+
+Requires AWS CLI 2.32 or later and an AWS account. Sign in with `aws login`, then:
+
+```bash
+npm run build
+cd infra
+npx cdk bootstrap   # only the first time in an account
+npx cdk diff        # shows the changes without applying them
+npx cdk deploy      # prints StoreUrl and TableName
+```
+
+Load the sample products once, from the root, with the `TableName` of the deployment:
+
+```bash
+TABLE_NAME=<TableName> npm run seed -w apps/api
+```
+
+`npx cdk destroy` removes everything, including the data.
+
 ## Test coverage
 
 | Application | Statements | Branches | Functions | Lines |
