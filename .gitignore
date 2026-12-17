@@ -1,0 +1,29 @@
+# Personal notes and the test statement (contains credentials)
+*.pdf
+/pasos.txt
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+
+# Dependencies and package manager
+node_modules/
+.pnpm-store/
+
+# Build output
+dist/
+build/
+cdk.out/
+*.tsbuildinfo
+
+# Tests
+coverage/
+
+# Logs, editors and OS
+*.log
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
