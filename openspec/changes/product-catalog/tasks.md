@@ -12,4 +12,4 @@
 
 ## 3. Integration check
 
-- [ ] 3.1 Update the README with the endpoints, settings and data model; verify the web app shows the products served by the API
+- [x] 3.1 Update the README with the endpoints, settings and data model; verify the web app shows the products served by the API

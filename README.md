@@ -2,7 +2,7 @@
 
 Online store where a customer buys a product with a credit card through an external payment gateway, always in sandbox mode.
 
-> Work in progress. The base of the project is ready. The catalog, payments, checkout and public deployment are being added in separate pull requests.
+> Work in progress. The product catalog is ready. Payments, checkout and public deployment are being added in separate branches.
 
 ## Stack
 
@@ -65,9 +65,13 @@ The web app opens at <http://localhost:5173> and forwards `/api` to the API at <
 
 ## API
 
-| Method | Path          | Purpose                         |
-| ------ | ------------- | ------------------------------- |
-| GET    | `/api/health` | Reports that the API is running |
+| Method | Path                | Purpose                                 |
+| ------ | ------------------- | --------------------------------------- |
+| GET    | `/api/health`       | Reports that the API is running         |
+| GET    | `/api/products`     | Products with price and available units |
+| GET    | `/api/products/:id` | One product                             |
+
+The interactive reference (Swagger) is at `/api/docs` and its JSON at `/api/docs-json`.
 
 Every error has the same format. `details` appears only when fields are not valid:
 
@@ -79,12 +83,22 @@ Every error has the same format. `details` appears only when fields are not vali
 }
 ```
 
+## Data model
+
+One DynamoDB table, `pk` as partition key and `sk` as sort key. Amounts are integers in cents.
+
+| Entity  | pk        | sk         | Attributes                                                 |
+| ------- | --------- | ---------- | ---------------------------------------------------------- |
+| Product | `PRODUCT` | product id | name, description, priceInCents, currency, imageUrl, stock |
+
+With `DATA_SOURCE=memory`, the default of `.env.example`, the API starts with sample products and needs no cloud access. To load them into a table, set `TABLE_NAME` and run `npm run seed -w apps/api`. Running it again keeps the current stock.
+
 ## Test coverage
 
 | Application | Statements | Branches | Functions | Lines |
 | ----------- | ---------- | -------- | --------- | ----- |
-| API         | 100%       | 90.62%   | 100%      | 100%  |
-| Web         | 100%       | 100%     | 100%      | 100%  |
+| API         | 100%       | 85.96%   | 100%      | 100%  |
+| Web         | 96.15%     | 100%     | 100%      | 96.1% |
 
 ## Security
 
