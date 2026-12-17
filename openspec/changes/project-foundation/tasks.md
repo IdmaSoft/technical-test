@@ -30,5 +30,5 @@
 
 ## 5. Integration check
 
-- [ ] 5.1 Run the API and the web app together; verify the web app gets a successful answer from `/api/health` through the development proxy
-- [ ] 5.2 Review all tracked files; verify none contains credentials or the payment company name
+- [x] 5.1 Run the API and the web app together; verify the web app gets a successful answer from `/api/health` through the development proxy
+- [x] 5.2 Review all tracked files; verify none contains credentials or the payment company name
