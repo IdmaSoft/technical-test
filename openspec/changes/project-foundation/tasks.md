@@ -9,7 +9,7 @@
 ## 2. API
 
 - [x] 2.1 Create the NestJS application with `GET /api/health`; verify with a test of the Health reporting scenario
-- [ ] 2.2 Add the `Result` type with sync and async chaining; verify with unit tests of the success and failure tracks
+- [x] 2.2 Add the `Result` type with sync and async chaining; verify with unit tests of the success and failure tracks
 - [ ] 2.3 Add environment validation and `.env.example`; verify with tests that a missing or invalid setting stops startup without printing its value
 - [ ] 2.4 Add the uniform error filter, the `Result` to HTTP mapper and strict input validation; verify with tests of the Uniform error format and Input validation scenarios
 - [ ] 2.5 Add security headers; verify with a test of the Security headers scenario
