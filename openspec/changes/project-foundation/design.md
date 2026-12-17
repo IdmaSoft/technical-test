@@ -37,7 +37,7 @@ apps/api/src/
     domain/           Result type and base errors
     infrastructure/   configuration, HTTP errors, security headers
 ```
-Dependencies point inward. A lint rule blocks `domain` and `application` from importing `infrastructure`, NestJS HTTP types or the AWS SDK. Grouping by technical layer was discarded because it spreads each feature across the project.
+Dependencies point inward. A lint rule blocks `domain` and `application` from importing `infrastructure`, NestJS, Express, validation libraries or the AWS SDK, so modules wire use cases with factories. Grouping by technical layer was discarded because it spreads each feature across the project.
 
 ### A small Result type of our own
 Use cases return `Result<T, E>` and chain steps with `map`, `andThen` and their async forms, following Railway Oriented Programming. Expected failures are values, and one HTTP mapper turns them into responses. Exceptions are only for unexpected faults. A library such as `neverthrow` would work, but the type is small and easier to explain without it.

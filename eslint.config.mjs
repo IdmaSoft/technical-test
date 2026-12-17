@@ -4,6 +4,14 @@ import { defineConfig, globalIgnores } from 'eslint/config';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
 
+// Business rules must not depend on frameworks, on the cloud or on outer layers.
+const outsideBusinessRules = [
+  {
+    group: ['**/infrastructure/**', '@nestjs/*', 'express', 'class-*', '@aws-sdk/*'],
+    message: 'Domain and application must stay independent. Define a port instead.',
+  },
+];
+
 export default defineConfig(
   globalIgnores(['**/dist/', '**/coverage/', '**/cdk.out/', '.agents/', '.claude/']),
   eslint.configs.recommended,
@@ -29,6 +37,24 @@ export default defineConfig(
     rules: {
       eqeqeq: 'error',
       'no-console': 'error',
+    },
+  },
+  {
+    files: ['apps/api/src/**/application/**/*.ts'],
+    rules: { 'no-restricted-imports': ['error', { patterns: outsideBusinessRules }] },
+  },
+  {
+    files: ['apps/api/src/**/domain/**/*.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        {
+          patterns: [
+            ...outsideBusinessRules,
+            { group: ['**/application/**'], message: 'Domain is the innermost layer.' },
+          ],
+        },
+      ],
     },
   },
   prettier,
