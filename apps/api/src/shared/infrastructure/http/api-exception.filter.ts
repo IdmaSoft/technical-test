@@ -7,9 +7,9 @@ import {
   Logger,
 } from '@nestjs/common';
 import { type Response } from 'express';
-import { ApiException, type ErrorResponse } from './error-response';
+import { ApiException, type ErrorBody } from './error-response';
 
-const INTERNAL_ERROR: ErrorResponse = {
+const INTERNAL_ERROR: ErrorBody = {
   code: 'INTERNAL_ERROR',
   message: 'Something went wrong. Please try again later.',
 };

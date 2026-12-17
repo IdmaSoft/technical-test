@@ -1,5 +1,6 @@
 import { type INestApplication } from '@nestjs/common';
 import helmet from 'helmet';
+import { configureDocs } from './configure-docs';
 import { ApiExceptionFilter } from './shared/infrastructure/http/api-exception.filter';
 import { createValidationPipe } from './shared/infrastructure/http/validation.pipe';
 
@@ -9,4 +10,5 @@ export function configureApp(app: INestApplication): void {
   app.setGlobalPrefix('api');
   app.useGlobalPipes(createValidationPipe());
   app.useGlobalFilters(new ApiExceptionFilter());
+  configureDocs(app);
 }

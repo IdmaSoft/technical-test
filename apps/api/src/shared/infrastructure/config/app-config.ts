@@ -1,7 +1,8 @@
 import 'reflect-metadata';
 import { Expose, plainToInstance, Type } from 'class-transformer';
-import { IsIn, IsInt, Max, Min, validateSync } from 'class-validator';
+import { IsIn, IsInt, IsNotEmpty, Max, Min, ValidateIf, validateSync } from 'class-validator';
 
+const DATA_SOURCES = ['memory', 'dynamodb'] as const;
 const ENVIRONMENTS = ['development', 'test', 'production'] as const;
 
 /** Settings of the API. Property names match the environment variables. */
@@ -16,6 +17,16 @@ export class AppConfig {
   @Min(1)
   @Max(65535)
   readonly PORT: number = 3000;
+
+  @Expose()
+  @IsIn(DATA_SOURCES)
+  readonly DATA_SOURCE!: (typeof DATA_SOURCES)[number];
+
+  /** Required only with `dynamodb`. */
+  @Expose()
+  @ValidateIf((config: AppConfig) => config.DATA_SOURCE === 'dynamodb')
+  @IsNotEmpty()
+  readonly TABLE_NAME!: string;
 }
 
 /**
