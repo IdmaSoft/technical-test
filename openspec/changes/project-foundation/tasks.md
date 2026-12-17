@@ -19,8 +19,8 @@
 ## 3. Web
 
 - [x] 3.1 Create the React and Vite application with the Redux Toolkit store and a mobile-first base layout; verify it builds and a test renders it with the store
-- [ ] 3.2 Add the API client with typed errors and the single environment file; verify with unit tests of success, API error and network failure
-- [ ] 3.3 Require 80% coverage; verify `npm test -w apps/web` passes with the threshold active
+- [x] 3.2 Add the API client with typed errors and the single environment file; verify with unit tests of success, API error and network failure
+- [x] 3.3 Require 80% coverage; verify `npm test -w apps/web` passes with the threshold active
 
 ## 4. Infrastructure and CI
 

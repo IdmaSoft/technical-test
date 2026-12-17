@@ -48,7 +48,7 @@ Use cases return `Result<T, E>` and chain steps with `map`, `andThen` and their 
 - Exact versions are fixed by the committed lockfile.
 
 ### Jest in both applications
-The web app uses Vite to build and Jest with jsdom and Testing Library to test. Jest does not understand `import.meta.env`, so one file reads the environment and tests replace it. Each application fails its test run below 80% of statements, branches, functions or lines. Only entry points and type declarations are excluded from coverage, so the figure stays honest.
+The web app uses Vite to build and Jest with jsdom and Testing Library to test. Jest does not understand `import.meta.env`, so one file reads the environment and tests replace it. Each application fails its test run below 80% of statements, branches, functions or lines. Only entry points, type declarations, test setup and the web environment file are excluded from coverage, so the figure stays honest.
 
 ### Configuration through the environment
 The API validates its variables once at startup. `.env.example` lists the names with placeholder values, and real values stay in the ignored `.env`. Gateway settings use neutral names that start with `PAYMENT_GATEWAY_`, and are added by the payment change.
