@@ -3,7 +3,7 @@
 ## 1. Workspace
 
 - [x] 1.1 Add `.gitignore` as the first commit; verify with `git check-ignore` that the PDF and `.env` files are ignored
-- [ ] 1.2 Create the npm workspaces `apps/web`, `apps/api` and `infra` with a shared strict TypeScript configuration; verify `npm install` succeeds and creates one lockfile
+- [x] 1.2 Create the npm workspaces `apps/web`, `apps/api` and `infra` with a shared strict TypeScript configuration; verify `npm install` succeeds and creates one lockfile
 - [ ] 1.3 Add ESLint and Prettier for all workspaces; verify `npm run lint` and `npm run format:check` pass
 
 ## 2. API
