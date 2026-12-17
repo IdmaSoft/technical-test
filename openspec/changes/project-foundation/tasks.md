@@ -24,7 +24,7 @@
 
 ## 4. Infrastructure and CI
 
-- [ ] 4.1 Create the CDK application with a minimal stack; verify `npm run synth -w infra` succeeds without contacting AWS
+- [x] 4.1 Create the CDK application with a minimal stack; verify `npm run synth -w infra` succeeds without contacting AWS
 - [ ] 4.2 Add a GitHub Actions workflow for lint, format, type check, tests and build on pull requests to `develop` and `main`; verify every command it uses passes locally
 - [ ] 4.3 Write the README with structure, requirements and commands; verify each documented command runs as written
 
